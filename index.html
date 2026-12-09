@@ -5,20 +5,43 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Andrew Sarracini · Data Scientist & Applied AI</title>
     <meta name="description" content="Andrew Sarracini: data scientist and Head of Technology in Portland, OR. LLM agents, evals, production data pipelines, and predictive modeling.">
+    <link rel="canonical" href="https://andrewsarracini.github.io/">
+    <meta name="theme-color" content="#1f4e79">
+    <meta property="og:type" content="profile">
     <meta property="og:title" content="Andrew Sarracini · Data Scientist & Applied AI">
     <meta property="og:description" content="Head of Technology at Keyspire. LLM agents, evals, production data pipelines, and predictive modeling.">
     <meta property="og:image" content="https://andrewsarracini.github.io/images/headshot.jpg">
     <meta property="og:url" content="https://andrewsarracini.github.io/">
+    <meta name="twitter:card" content="summary">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Andrew Sarracini",
+        "url": "https://andrewsarracini.github.io/",
+        "image": "https://andrewsarracini.github.io/images/headshot.jpg",
+        "jobTitle": "Head of Technology",
+        "worksFor": { "@type": "Organization", "name": "Keyspire", "url": "https://keyspire.com" },
+        "alumniOf": [
+            { "@type": "CollegeOrUniversity", "name": "University of British Columbia Okanagan" },
+            { "@type": "CollegeOrUniversity", "name": "McMaster University" }
+        ],
+        "address": { "@type": "PostalAddress", "addressLocality": "Portland", "addressRegion": "OR" },
+        "sameAs": ["https://www.linkedin.com/in/andrew-sarracini/", "https://github.com/andrewsarracini"]
+    }
+    </script>
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
     <header class="hero">
         <div class="hero-inner">
-            <img src="images/headshot.jpg" alt="Andrew Sarracini" class="headshot">
+            <img src="images/headshot.jpg" alt="Andrew Sarracini" class="headshot" width="150" height="150">
             <div>
                 <h1>Andrew Sarracini</h1>
-                <p class="headline">Data Scientist · Applied AI</p>
+                <p class="headline">Data Scientist · Applied &amp; Agentic AI</p>
                 <p class="subline">Head of Technology at Keyspire · Portland, OR</p>
                 <div class="actions">
                     <a class="btn btn-primary" href="Andrew_Sarracini_Resume.pdf" target="_blank">Résumé</a>
@@ -29,16 +52,23 @@
         </div>
     </header>
 
-    <nav>
+    <nav aria-label="Sections">
         <a href="#about">About</a>
         <a href="#work">Work</a>
         <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
         <a href="#contact">Contact</a>
     </nav>
 
-    <main>
+    <main id="main">
         <section id="about">
             <h2>About</h2>
+            <ul class="stats" aria-label="Highlights">
+                <li><strong>3.5 wks</strong> LLM agent, prototype to paid launch</li>
+                <li><strong>~$94K/yr</strong> CRM costs cut</li>
+                <li><strong>&lt;1¢</strong> per AI response in production</li>
+                <li><strong>~20 hrs/wk</strong> manual work automated</li>
+            </ul>
             <p>I'm a data scientist who builds. As Head of Technology at <a href="https://keyspire.com" target="_blank">Keyspire</a>, I'm the sole technical lead: I take problems straight from coaches, operations, and leadership, decide what to build, and own it in production, from LLM agents to the data pipelines the business runs on. I measure model behavior instead of guessing at it.</p>
             <p>Before that: a <a href="https://masterdatascience.ubc.ca/programs/okanagan" target="_blank">Master of Data Science</a> at UBC Okanagan, a predictive-modeling capstone with the St. Louis Blues (NHL), and research data work at St. Joseph's Hospital. My undergrad is in Life Sciences from McMaster.</p>
             <p>Outside work I play in two competitive hockey leagues, run (lifelong distance runner), and go after hard mountain hikes. Sci-fi and fantasy fill the rest. It's nice to meet you!</p>
@@ -49,6 +79,7 @@
 
             <article class="card">
                 <h3>Keyspire AI Assistant</h3>
+                <p class="meta">Keyspire · Head of Technology</p>
                 <div class="tags"><span>OpenAI Agents SDK</span><span>TypeScript</span><span>PostgreSQL</span><span>RAG</span><span>Evals</span></div>
                 <p>An LLM coaching agent for a ~1,000-member real estate investing community, taken from prototype to paid launch in about 3.5 weeks.</p>
                 <ul>
@@ -59,26 +90,37 @@
             </article>
 
             <article class="card">
-                <h3>Subscription Data Pipeline</h3>
-                <div class="tags"><span>Python</span><span>Stripe</span><span>CRM APIs</span></div>
-                <p>A nightly pipeline that manages the subscription lifecycle for ~1,000 members and reconciles billing against the CRM.</p>
+                <h3>Subscription Data Pipeline &amp; Churn Analysis</h3>
+                <p class="meta">Keyspire · Data Scientist → Head of Technology</p>
+                <div class="tags"><span>Python</span><span>Stripe</span><span>CRM APIs</span><span>GitHub Actions</span></div>
+                <p>A nightly pipeline that manages the subscription lifecycle for ~1,000 members (~$480K ARR) and reconciles billing against the CRM.</p>
                 <ul>
-                    <li>~975 automated updates over 67 production runs, plus a nightly exceptions list the operations team works from</li>
-                    <li>Replaced ~20 hours a week of manual work</li>
-                    <li>Built the company's first churn baseline and traced a silent renewal failure to its root cause</li>
+                    <li>~975 automated updates over 67 production runs, plus a nightly exceptions list the operations team works from. Replaced ~20 hours a week of manual work</li>
+                    <li>Built the company's first churn baseline from raw Stripe data: 47% of churners (169 of 356) cancelled before their second payment</li>
+                    <li>Traced unexplained churn to renewals created without a default payment method, caught 41 at-risk subscriptions before billing (~$33K/yr), and drove a policy change for a permanent fix</li>
                 </ul>
             </article>
 
             <article class="card">
-                <h3>Deal Analyzer</h3>
-                <div class="tags"><span>React</span><span>Express</span><span>PostgreSQL</span><span>Google OAuth</span></div>
-                <p>A full-stack investment-analysis app with CRM-gated access for the member community. Its calculation engine also powers the AI Assistant's deal analysis.</p>
+                <h3>CRM Migration: HubSpot → GoHighLevel</h3>
+                <p class="meta">Keyspire · Data Scientist</p>
+                <div class="tags"><span>Cost modeling</span><span>Entity resolution</span><span>Data cleansing</span><span>Workflow automation</span></div>
+                <p>Built the cost model behind the switch and led the migration end to end, cutting CRM costs ~95% (~$94K/yr).</p>
+                <ul>
+                    <li>Consolidated 190K+ records into ~30K verified contacts</li>
+                    <li>Delivered ~150 workflows, 75+ of them newly designed</li>
+                </ul>
             </article>
 
             <article class="card">
                 <h3>St. Louis Blues: Predictive Modeling Capstone</h3>
-                <div class="tags"><span>Python</span><span>scikit-learn</span><span>XGBoost</span><span>PyTorch</span></div>
-                <p>A confidential classification task with an NHL club. Raised balanced accuracy more than 3x on multi-source data with extreme class imbalance, missing values, and fuzzy name-matching, using 28 engineered features and a comparison of gradient boosting, random forest, and neural network models.</p>
+                <p class="meta">St. Louis Blues Hockey Club · Capstone, 2024</p>
+                <div class="tags"><span>Python</span><span>scikit-learn</span><span>XGBoost</span><span>PyTorch</span><span>SMOTE</span></div>
+                <p>A confidential classification task with an NHL club, whose Hockey Analytics department used the predictions in its decision-making. Improved test balanced accuracy 47% over baseline (2.2x chance) with a confidence-scored ensemble of gradient boosting, random forest, and neural network models.</p>
+                <ul>
+                    <li>Fuzzy name-matched players across sources, cutting rows with missing values from 14% to 0%</li>
+                    <li>Engineered 28 features, corrected extreme class imbalance with SMOTE, and pruned features with LASSO</li>
+                </ul>
             </article>
         </section>
 
@@ -86,7 +128,18 @@
             <h2>Projects</h2>
 
             <article class="card project">
-                <img src="images/cyclegan.jpg" alt="CycleGAN paper title page and architecture diagram">
+                <img src="images/eeg.svg" alt="Hypnogram comparing expert-scored and model-predicted sleep stages across a night" width="160" height="120" loading="lazy">
+                <div>
+                    <h3>EEG Sleep Staging</h3>
+                    <div class="tags"><span>Python</span><span>LightGBM</span><span>PyTorch</span><span>Optuna</span><span>MNE</span></div>
+                    <p>Sleep studies still rely on manual scoring. This lightweight pipeline classifies 5 sleep stages from a single EEG channel on patients it has never seen: 72.8% accuracy (κ 0.62, vs. a 46.5% majority-class baseline), evaluated with 22-fold leave-one-person-out cross-validation across 42,691 expert-scored epochs.</p>
+                    <p>Feature ablations lifted agreement with expert scorers from κ 0.44 to 0.62. Neighboring-epoch context alone added +0.12 κ, mirroring how human scorers read each epoch against its neighbors.</p>
+                    <a href="https://github.com/andrewsarracini/eeg-sleep-staging" target="_blank">View GitHub repo →</a>
+                </div>
+            </article>
+
+            <article class="card project">
+                <img src="images/cyclegan.jpg" alt="CycleGAN paper title page and architecture diagram" width="160" height="120" loading="lazy">
                 <div>
                     <h3>CycleGAN: Image-to-Image Translation with Unpaired Data</h3>
                     <p>A paper analyzing CycleGAN's cycle-consistency loss, residual-block generators, and PatchGAN discriminator, with six experiments on normalization, activations, loss weights, epochs, and sample size.</p>
@@ -95,7 +148,7 @@
             </article>
 
             <article class="card project">
-                <img src="images/wildfires.jpg" alt="US wildfires dashboard">
+                <img src="images/wildfires.jpg" alt="US wildfires dashboard" width="160" height="120" loading="lazy">
                 <div>
                     <h3>US Wildfires, 1992–2009: Interactive Dashboard</h3>
                     <p>An interactive visualization of wildfire impact across the US, filterable by year, state, and severity class, with regional breakdowns of causes and area burned.</p>
@@ -104,13 +157,25 @@
             </article>
 
             <article class="card project">
-                <img src="images/ytexplorer.jpg" alt="YTExploreR analytics charts">
+                <img src="images/ytexplorer.jpg" alt="YTExploreR analytics charts" width="160" height="120" loading="lazy">
                 <div>
                     <h3>YTExploreR: R Package for the YouTube API</h3>
                     <p>An R package that wraps the YouTube API so creators can study what successful channels do (video length, posting time, engagement) and turn it into actionable changes.</p>
                     <a href="https://github.com/KarthigaSethu/YTExploreR" target="_blank">View GitHub repo →</a>
                 </div>
             </article>
+        </section>
+
+        <section id="skills">
+            <h2>Skills</h2>
+            <dl class="skills">
+                <dt>Languages</dt><dd>Python, SQL, R, TypeScript, Bash</dd>
+                <dt>AI &amp; LLMs</dt><dd>RAG, vector search, LLM evals, agents, agentic coding (Claude Code, MCP)</dd>
+                <dt>Machine learning</dt><dd>Gradient boosting, deep learning (LSTM), class imbalance, feature engineering, hyperparameter optimization, hidden Markov models</dd>
+                <dt>Data</dt><dd>Production pipelines, entity resolution, cohort &amp; churn analysis, clinical study design</dd>
+                <dt>Libraries</dt><dd>PyTorch, TensorFlow/Keras, scikit-learn, XGBoost, LightGBM, Optuna, MNE, pandas, NumPy</dd>
+                <dt>Platforms</dt><dd>Git, GitHub Actions, PostgreSQL, AWS, Google Cloud</dd>
+            </dl>
         </section>
 
         <section id="contact">
